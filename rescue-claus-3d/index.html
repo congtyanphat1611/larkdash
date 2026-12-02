@@ -6266,8 +6266,12 @@ function soonIcon(c,x,y,s,ch){c.save();c.translate(x,y);c.lineWidth=Math.max(2,s
  if(ch===2){c.strokeStyle='#bfe9ff';for(var i=0;i<6;i++){c.save();c.rotate(i*Math.PI/3);c.beginPath();c.moveTo(0,0);c.lineTo(0,-s);c.moveTo(0,-s*0.55);c.lineTo(-s*0.25,-s*0.8);c.moveTo(0,-s*0.55);c.lineTo(s*0.25,-s*0.8);c.stroke();c.restore();}}
  else{c.strokeStyle='#e0b8ff';for(var j=0;j<3;j++){c.save();c.rotate(j*TAU/3);c.beginPath();c.arc(s*0.35,0,s*0.65,Math.PI*0.9,Math.PI*1.95);c.stroke();c.restore();}}c.restore();}
 function drawTitleScr(c,u,pad){var land=VW>VH,fs=Math.min(VW*(land?0.085:0.15),78*u),cx=VW/2;
- logo(c,cx,Math.max(pad+fs*1.1,VH*0.2),fs,u);
  var bw=Math.min(330*u,VW*0.86),sh=Math.round(42*u),bh=Math.round(54*u),sy=VH-pad-sh-14*u,by=sy-10*u-bh,nx=nextLevelIndex();
+ /* màn thấp (điện thoại cầm ngang): hàng nút bám đáy cao ~220 px, nên đưa tên game lên trên và thu nhỏ cho vừa, không để nút đè chữ (02/12) */
+ var lim=by-10*u-sh-8*u,tf=Math.max(12,Math.min(14*u,VW*0.036)),ly=Math.max(pad+fs*1.1,VH*0.2);
+ c.font=F('600',tf);if(c.measureText(TR('Aliens took Santa. 24 hours to bring him home.')).width>=VW-24)tf+=Math.max(15,17*u);
+ if(ly+fs*1.32+tf>lim){var top=pad*0.5;ly=top+fs*0.9;if(ly+fs*1.32+tf>lim){fs=Math.max(24,(lim-top-tf)/2.22);ly=top+fs*0.9;}}
+ logo(c,cx,ly,fs,u);
  titleModes(c,u,cx,bw,by,sh);btn(c,'play',cx-bw/2,by,bw,bh,SAVE.plays||SAVE.stars['1-1']?'PLAY  ·  MISSION '+LEVELS[nx].id:'PLAY','pri',u,18);
  var g3=8*u,sw=(bw-2*g3)/3;btn(c,'map',cx-bw/2,sy,sw,sh,'MISSIONS','sec',u,13);btn(c,'shop',cx-bw/2+sw+g3,sy,sw,sh,'HANGAR','sec',u,13);btn(c,'set',cx-bw/2+2*(sw+g3),sy,sw,sh,'SETTINGS','sec',u,13);
  if(canBuy()){var bx=cx-bw/2+2*sw+g3-4*u,bb=sy+4*u;c.fillStyle='#ff3b55';c.beginPath();c.arc(bx,bb,8*u,0,TAU);c.fill();txt(c,'!',bx,bb+1,F('900',Math.max(12,12*u)),'#ffffff');}
@@ -6364,9 +6368,9 @@ function resumeGame(){if(G.mode!=='pause')return;G.mode='play';G.inv=Math.max(G.
 function toMap(){clearField();S.alive=true;S.dead=0;G.mode='map';if(G.lv)G.mapCh=G.lv.ch;}
 function act(id){if(PLAT.adBusy)return;
  if(id==='play'){PLAT.preroll(function(){startLevel(nextLevelIndex());});}
- else if(id==='endless'){PLAT.midgame(startEndless);}
+ else if(id==='endless'){startEndless();} /* nút trên màn hình chính: không gọi quảng cáo giữa màn (CrazyGames cấm quảng cáo ở nút điều hướng, 02/12) */
  else if(id==='endless_lock'){toast('Clear mission 2-6 to unlock ENDLESS');SFX.deny();}
- else if(id==='daily'){PLAT.midgame(startDaily);}
+ else if(id==='daily'){startDaily();}
  else if(id==='advent'){advOpen();}
  else if(id.indexOf('adv_')===0){advTap(+id.slice(4));}
  else if(id==='map'){G.mode='map';G.mapCh=LEVELS[nextLevelIndex()].ch;}
