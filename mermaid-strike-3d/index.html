@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mermaid Strike 3D</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#04263a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:none}
+  canvas{display:block;touch-action:none}
+  #nap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#cdf3ff;background:radial-gradient(ellipse at 50% 20%,#1a7fa3 0%,#06354f 55%,#021827 100%);transition:opacity 1s;z-index:40;text-align:center;padding:20px}
+  #nap.an{opacity:0;pointer-events:none}
+  #nap b{font-size:clamp(30px,7vmin,56px);font-weight:900;letter-spacing:.06em;text-shadow:0 0 24px #5fe0ff88}
+  #napTxt{font-size:15px;opacity:.85}
+  #napBox{width:min(60vw,320px);height:8px;border-radius:9px;background:#ffffff22;overflow:hidden}
+  #napBar{height:100%;width:2%;background:linear-gradient(90deg,#5fe0ff,#ff9ab8);transition:width .3s}
+</style>
+</head>
+<body>
+<div id="nap"><b>Mermaid Strike 3D</b><div id="napBox"><div id="napBar"></div></div><span id="napTxt">Loading…</span></div>
+<script src="game.js"></script>
+</body>
+</html>
