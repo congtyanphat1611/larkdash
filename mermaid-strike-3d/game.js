@@ -83204,6 +83204,9 @@ const __m13 = (function () {
 const THREE = __m1;
 const {SimplexNoise} = __m12;
 
+// Máy nhỏ (điện thoại, kể cả iPhone): cạnh ngắn màn hình ≤ 540 px CSS. Không dò cảm ứng (CrazyGames cấm), chỉ theo cỡ màn hình.
+// Dùng để giảm số tam giác của đá, san hô (iPhone 07-12). Thử trên máy tính: ?lite hoặc ?lite=0.
+const LITE = (() => { try { const q = new URLSearchParams(location.search); if (q.has('lite')) return q.get('lite') !== '0'; const s = Math.min(screen.width, screen.height); return s > 0 && s <= 540; } catch (e) { return false; } })();
 const SURFACE_Y = 9;                       // mặt nước
 const FOG_COLOR = new THREE.Color(0x0f6a8a); // màu nước xa
 const U = {
@@ -83367,7 +83370,7 @@ function heightToNormal(hgt, w, h, strength = 2, { flipY = false } = {}) {
   return t;
 }
 
-return { SURFACE_Y, FOG_COLOR, U, mulberry32, rand, rnd, pick, noise, fbm2, fbm3, causticRT, renderCaustics, CAUSTIC_GLSL, patchUnderwater, canvasTex, heightToNormal };
+return { LITE, SURFACE_Y, FOG_COLOR, U, mulberry32, rand, rnd, pick, noise, fbm2, fbm3, causticRT, renderCaustics, CAUSTIC_GLSL, patchUnderwater, canvasTex, heightToNormal };
 })();
 
 /* ---- thu_vien/jsm/utils/BufferGeometryUtils.js ---- */
@@ -84877,7 +84880,7 @@ const __m15 = (function () {
 // Cảnh biển: đáy cát, khối đá rạn, san hô các loại, cỏ biển, rừng tảo bẹ, mặt nước nhìn từ dưới, tia nắng, bụi biển
 const THREE = __m1;
 const {mergeGeometries, mergeVertices} = __m14;
-const {U, SURFACE_Y, mulberry32, FOG_COLOR, rand, rnd, pick, noise, fbm2, fbm3, patchUnderwater, canvasTex, heightToNormal} = __m13;
+const {LITE, U, SURFACE_Y, mulberry32, FOG_COLOR, rand, rnd, pick, noise, fbm2, fbm3, patchUnderwater, canvasTex, heightToNormal} = __m13;
 
 const V3 = THREE.Vector3;
 const Y_UP = new V3(0, 1, 0);
@@ -84965,7 +84968,7 @@ function branchingGeo(st) {
       rad.push(r * (1 - st.taper * s / st.segs));
     }
     const c1 = Math.min(1, c0 + st.colStep);
-    parts.push(tubeGeo(pts, rad, st.radial, c0, c1, depth === 0));
+    parts.push(tubeGeo(pts, rad, LITE ? Math.max(3, st.radial - 2) : st.radial, c0, c1, depth === 0));
     if (depth > 0) {
       const nb = st.minB + Math.floor(rand() * (st.maxB - st.minB + 1));
       for (let b = 0; b < nb; b++) {
@@ -84982,7 +84985,7 @@ function branchingGeo(st) {
   return mergeGeometries(parts);
 }
 function brainGeo(seed) {
-  let g = new THREE.SphereGeometry(1, 46, 23, 0, Math.PI * 2, 0, Math.PI * 0.6);
+  let g = LITE ? new THREE.SphereGeometry(1, 26, 13, 0, Math.PI * 2, 0, Math.PI * 0.6) : new THREE.SphereGeometry(1, 46, 23, 0, Math.PI * 2, 0, Math.PI * 0.6);
   g.deleteAttribute('uv'); g.deleteAttribute('normal');
   g = mergeVertices(g);
   const p = g.attributes.position, col = new Float32Array(p.count * 3), d = new V3();
@@ -85036,7 +85039,7 @@ function spongeGeo() {
   for (let k = 0; k < n; k++) {
     const h = rnd(0.25, 0.7), r = rnd(0.05, 0.09);
     const prof = [new THREE.Vector2(r * 0.8, -0.02), new THREE.Vector2(r, h * 0.5), new THREE.Vector2(r * 1.15, h), new THREE.Vector2(r * 1.05, h + 0.012), new THREE.Vector2(r * 0.85, h), new THREE.Vector2(r * 0.75, h * 0.4)];
-    const g = clean(new THREE.LatheGeometry(prof, 14));
+    const g = clean(new THREE.LatheGeometry(prof, LITE ? 9 : 14));
     const p = g.attributes.position, col = new Float32Array(p.count * 3);
     for (let i = 0; i < p.count; i++) { const c = 0.45 + 0.55 * Math.min(1, Math.max(0, p.getY(i) / h)); col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = c; }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -85055,8 +85058,9 @@ function anemoneGeo() {
     const p = new V3(Math.cos(a) * rr, 0.14, Math.sin(a) * rr);
     const d = new V3(Math.cos(a) * 0.55, 1, Math.sin(a) * 0.55).normalize();
     const L = rnd(0.2, 0.3), pts = [p.clone()], rad = [0.013];
-    for (let s = 1; s <= 6; s++) { d.y -= 0.09; d.normalize(); p.addScaledVector(d, L / 6); pts.push(p.clone()); rad.push(0.013 * (1 - s / 7)); }
-    parts.push(tubeGeo(pts, rad, 4, 0.6, 1.0, true));
+    const SG = LITE ? 4 : 6; // máy nhỏ: xúc tu ít đốt, 3 cạnh
+    for (let s = 1; s <= SG; s++) { d.y -= 0.09 * 6 / SG; d.normalize(); p.addScaledVector(d, L / SG); pts.push(p.clone()); rad.push(0.013 * (1 - s / (SG + 1))); }
+    parts.push(tubeGeo(pts, rad, LITE ? 3 : 4, 0.6, 1.0, true));
   }
   return mergeGeometries(parts);
 }
@@ -85081,7 +85085,7 @@ function urchinGeo() {
 
 // ---------- Đá rạn ----------
 function rockVariant(seed) {
-  let g = new THREE.IcosahedronGeometry(1, 9);
+  let g = new THREE.IcosahedronGeometry(1, LITE ? 5 : 9); // máy nhỏ: 720 thay vì 2000 tam giác mỗi hòn
   g.deleteAttribute('uv'); g.deleteAttribute('normal');
   g = mergeVertices(g);
   const radiusFn = (d) => {
@@ -103084,7 +103088,11 @@ if (!probe.getContext('webgl2')) {
 }
 
 // ---- Renderer ----
-const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: TEST });
+// three r187 luôn tạo ngữ cảnh alpha:true. Ở mức hình thấp (vẽ thẳng ra màn hình, không qua OutputPass) các vật trong suốt để lại alpha < 1:
+// Chrome vẫn hiện, còn Safari/iPhone hiện xuyên khung vẽ thành nền xanh trơn (kiểm WebKit 07-12). Tự tạo ngữ cảnh alpha:false để khung vẽ luôn đặc.
+const glCv = document.createElement('canvas');
+const glCtx = glCv.getContext('webgl2', { alpha: false, depth: true, stencil: false, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: TEST, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas: glCv, context: glCtx || undefined, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: TEST });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
