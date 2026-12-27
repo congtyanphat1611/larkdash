@@ -30,6 +30,9 @@
 </head>
 <body>
 <div id="nap"><b>Mermaid Strike 3D</b><div id="napBox"><div id="napBar"></div></div><span id="napTxt">Loading…</span></div>
+<script>/* 14-12: game không nạp được (vd. iPhone cũ) hoặc mất đồ hoạ: hiện lời báo, chạm để tải lại */
+window.__oqFail=function(m,d){var n=document.getElementById("nap");if(!n||n.__f)return;n.__f=1;n.className="";n.style.zIndex=99999;n.style.opacity=1;n.innerHTML="<b>Mermaid Strike 3D</b><span>"+m+"</span>"+(d?"<small style=\"opacity:.6;font-size:11px;max-width:90vw;word-break:break-word\">"+String(d).slice(0,160).replace(/</g,"&lt;")+"</small>":"");n.onclick=function(){location.reload()};};
+(function(){function f(d){setTimeout(function(){var n=document.getElementById("nap");if(n&&!n.classList.contains("an"))window.__oqFail("Could not start the game. Tap to reload.",d)},1500)}addEventListener("error",function(e){if(e.message&&e.message!=="Script error.")f(e.message)});addEventListener("unhandledrejection",function(e){var r=e.reason;f(r&&r.message||r)})})();</script>
 <script src="game.js"></script>
 </body>
 </html>
