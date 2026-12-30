@@ -1,0 +1,16 @@
+{
+  "ten_shop": "Tiệm Bánh Mai Vàng",
+  "logo_anh": "anh/mai_vang_logo.svg",
+  "logo_chu": "Tiệm Bánh Mai Vàng",
+  "mau_chinh": "#0e6b57",
+  "mau_phu": "#f6b73c",
+  "loi_chuc": "Mai Vàng chúc bạn năm mới ngọt ngào, đủ đầy!",
+  "moc_diem": [
+    { "diem": 350, "qua": "Tặng 1 bánh quy bơ", "ma": "MAIVANG1" },
+    { "diem": 600, "qua": "Giảm 15% bánh Tết", "ma": "BANHTET15" },
+    { "diem": 900, "qua": "Tặng hộp bánh Xuân 6 chiếc", "ma": "HOPXUAN6" }
+  ],
+  "nut_nhan_qua": { "chu": "Nhận quà tại tiệm", "link": "#" },
+  "han_dung": "Dùng được đến hết 15/02/2027",
+  "anh_san_pham": ["anh/banh_quy.svg"]
+}

@@ -1,0 +1,16 @@
+{
+  "ten_shop": "LOGO CỦA BẠN",
+  "logo_anh": "",
+  "logo_chu": "LOGO CỦA BẠN",
+  "mau_chinh": "#c1121f",
+  "mau_phu": "#ffc93c",
+  "loi_chuc": "Chúc mừng năm mới, vạn sự như ý!",
+  "moc_diem": [
+    { "diem": 300, "qua": "Giảm 5% đơn hàng", "ma": "TET5" },
+    { "diem": 550, "qua": "Giảm 10% đơn hàng", "ma": "TET10" },
+    { "diem": 850, "qua": "Giảm 20% đơn hàng", "ma": "LOCXUAN20" }
+  ],
+  "nut_nhan_qua": { "chu": "Nhận quà", "link": "#" },
+  "han_dung": "Hạn dùng đến 28/02/2027",
+  "anh_san_pham": []
+}
